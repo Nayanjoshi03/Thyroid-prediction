@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thyroid Disease Diagnostic Tool</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        h2 {
+            color: #3498db;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        .form-column {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        input[type="number"], 
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+        .radio-option input {
+            margin-right: 5px;
+        }
+        button {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 20px auto 0;
+        }
+        button:hover {
+            background-color: #1a252f;
+        }
+        .info-box {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Thyroid Disease Diagnostic Tool</h1>
+        
+        <div class="info-box">
+            Please fill in all information accurately. This form collects data for thyroid disease prediction.
+        </div>
+        
+        <form action="/predict" method="POST">
+            <div class="form-section">
+                <h2>Numerical Measurements</h2>
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" step="0.1" required>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="TSH">TSH (mU/L)</label>
+                            <input type="number" id="TSH" name="TSH" step="0.01" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="T3">T3 (nmol/L)</label>
+                            <input type="number" id="T3" name="T3" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="TT4">TT4 (nmol/L)</label>
+                            <input type="number" id="TT4" name="TT4" step="0.01" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="T4U">T4U (Thyroxine Uptake)</label>
+                            <input type="number" id="T4U" name="T4U" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="FTI">FTI (Free Thyroxine Index)</label>
+                            <input type="number" id="FTI" name="FTI" step="0.01" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Medical History</h2>
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>On Thyroxine?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="on_thyroxine_yes" name="on_thyroxine" value="t" required>
+                                    <label for="on_thyroxine_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="on_thyroxine_no" name="on_thyroxine" value="f">
+                                    <label for="on_thyroxine_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Query on Thyroxine?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="query_on_thyroxine_yes" name="query_on_thyroxine" value="t" required>
+                                    <label for="query_on_thyroxine_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="query_on_thyroxine_no" name="query_on_thyroxine" value="f">
+                                    <label for="query_on_thyroxine_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>On Antithyroid Medication?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="on_antithyroid_medication_yes" name="on_antithyroid_medication" value="t" required>
+                                    <label for="on_antithyroid_medication_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="on_antithyroid_medication_no" name="on_antithyroid_medication" value="f">
+                                    <label for="on_antithyroid_medication_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Sick?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="sick_yes" name="sick" value="t" required>
+                                    <label for="sick_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="sick_no" name="sick" value="f">
+                                    <label for="sick_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Pregnant?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="pregnant_yes" name="pregnant" value="t" required>
+                                    <label for="pregnant_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="pregnant_no" name="pregnant" value="f">
+                                    <label for="pregnant_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Thyroid Surgery?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="thyroid_surgery_yes" name="thyroid_surgery" value="t" required>
+                                    <label for="thyroid_surgery_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="thyroid_surgery_no" name="thyroid_surgery" value="f">
+                                    <label for="thyroid_surgery_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>I131 Treatment?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="I131_treatment_yes" name="I131_treatment" value="t" required>
+                                    <label for="I131_treatment_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="I131_treatment_no" name="I131_treatment" value="f">
+                                    <label for="I131_treatment_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Query Hypothyroid?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="query_hypothyroid_yes" name="query_hypothyroid" value="t" required>
+                                    <label for="query_hypothyroid_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="query_hypothyroid_no" name="query_hypothyroid" value="f">
+                                    <label for="query_hypothyroid_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Query Hyperthyroid?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="query_hyperthyroid_yes" name="query_hyperthyroid" value="t" required>
+                                    <label for="query_hyperthyroid_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="query_hyperthyroid_no" name="query_hyperthyroid" value="f">
+                                    <label for="query_hyperthyroid_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Lithium?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="lithium_yes" name="lithium" value="t" required>
+                                    <label for="lithium_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="lithium_no" name="lithium" value="f">
+                                    <label for="lithium_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Goitre?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="goitre_yes" name="goitre" value="t" required>
+                                    <label for="goitre_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="goitre_no" name="goitre" value="f">
+                                    <label for="goitre_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Tumor?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="tumor_yes" name="tumor" value="t" required>
+                                    <label for="tumor_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="tumor_no" name="tumor" value="f">
+                                    <label for="tumor_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Hypopituitary?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="hypopituitary_yes" name="hypopituitary" value="t" required>
+                                    <label for="hypopituitary_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="hypopituitary_no" name="hypopituitary" value="f">
+                                    <label for="hypopituitary_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Psych?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="psych_yes" name="psych" value="t" required>
+                                    <label for="psych_yes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="psych_no" name="psych" value="f">
+                                    <label for="psych_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="gender_male" name="gender" value="M" required>
+                                    <label for="hypopituitary_yes">Male</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="gender_female" name="gender" value="F">
+                                    <label for="hypopituitary_no">Female</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit">Submit for Diagnosis</button>
+        </form>
+    </div>
+</body>
+</html>

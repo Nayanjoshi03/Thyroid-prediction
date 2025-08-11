@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thyroid Disease Diagnosis Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .header {
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        .diagnosis-card {
+            background-color: #f9f9f9;
+            border-left: 5px solid #3498db;
+            padding: 25px;
+            border-radius: 5px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        .diagnosis {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        .diagnosis-label {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        .diagnosis.hypothyroid {
+            color: #e74c3c;
+        }
+        .diagnosis.hyperthyroid {
+            color: #f39c12;
+        }
+        .diagnosis.normal {
+            color: #27ae60;
+        }
+        .info-section {
+            margin: 30px 0;
+            text-align: left;
+            padding: 0 15px;
+        }
+        .info-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .actions {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        .btn-secondary {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+        .btn-secondary:hover {
+            background-color: #bdc3c7;
+        }
+        .disclaimer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="header">Thyroid Diagnosis Results</h1>
+        
+        <div class="diagnosis-card">
+            <div class="diagnosis-label">Predicted Diagnosis</div>
+            <div class="diagnosis hypothyroid">{{prediction_text}}</div>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-title">What does this mean?</div>
+            <p>{{description}}</p>
+            
+            <div class="info-title">Next Steps</div>
+            <p>
+                This is an AI-generated prediction based on the information you provided. It is important to consult
+                with a healthcare professional for proper diagnosis and treatment. They may recommend additional
+                tests and appropriate treatment options.
+            </p>
+        </div>
+        
+        <div class="actions">
+            <a href="/" class="btn btn-primary">Predict Again</a>
+        </div>
+        
+        <div class="disclaimer">
+            This prediction is based on machine learning analysis and should not be used as a substitute for professional medical advice,
+            diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider.
+        </div>
+    </div>
+    
+    <script>
+        // You can add JavaScript here to enhance functionality
+        // For example, to dynamically change the diagnosis class based on the result:
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // This would be replaced with template logic in your actual implementation
+            const diagnosisElement = document.querySelector('.diagnosis');
+            const diagnosisText = diagnosisElement.textContent;
+            
+            // Remove all classes and add the appropriate one
+            diagnosisElement.classList.remove('hypothyroid', 'hyperthyroid', 'normal');
+            
+            if (diagnosisText.includes('Hypothyroid')) {
+                diagnosisElement.classList.add('hypothyroid');
+            } else if (diagnosisText.includes('Hyperthyroid')) {
+                diagnosisElement.classList.add('hyperthyroid');
+            } else if (diagnosisText.includes('Normal')) {
+                diagnosisElement.classList.add('normal');
+            }
+        });
+    </script>
+</body>
+</html>
